@@ -1,0 +1,52 @@
+
+--CRIAR SCHEMA RENOVA
+CREATE SCHEMA IF NOT EXISTS renova;
+
+--CRIAR TABELA SUPRESSAO
+CREATE TABLE renova.supressao (
+    id SERIAL PRIMARY KEY,  -- ID autoincrementado
+    analista VARCHAR(100),
+    usina VARCHAR(150),
+    longitude DOUBLE PRECISION,
+    latitude DOUBLE PRECISION,
+    data_atualizacao TIMESTAMP,
+    geom geometry(Point, 4326)  -- campo geométrico, SRID 4326 (WGS84)
+);
+
+--DEIXAR ID UNICO
+CREATE UNIQUE INDEX IF NOT EXISTS idx_unico_supressao
+ON renova.supressao (longitude, latitude);
+
+--IDENTIFICAR DUPLICADAS PARA ATUALIZAR ANALISTA
+ALTER TABLE renova.supressao
+ADD COLUMN IF NOT EXISTS analista_atualizacao VARCHAR(100);
+
+--CRIA A COLUNA DO CAR (cod_imovel)
+ALTER TABLE renova.supressao
+ADD COLUMN IF NOT EXISTS cod_imovel VARCHAR(50);
+
+
+
+
+--CRIAR TABELA area_imovel
+CREATE TABLE renova.area_imovel (
+    id BIGINT PRIMARY KEY,
+    cod_tema VARCHAR(50),
+    nom_tema VARCHAR(100),
+    cod_imovel VARCHAR(100),
+    mod_fiscal NUMERIC(10,4),
+    num_area NUMERIC(10,4),
+    ind_status VARCHAR(5),
+    ind_tipo VARCHAR(10),
+    id_car_des_condic INT,
+    municipio VARCHAR(100),
+    cod_estado CHAR(2),
+    dat_criaca DATE,
+    dat_atuali DATE,
+    geometry GEOMETRY(POLYGON, 4326),
+    created_at TIMESTAMP
+);
+
+
+
+
